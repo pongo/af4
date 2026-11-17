@@ -6,6 +6,10 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
+      // Threads share the transform cache; isolated Windows sandbox processes do not.
+      pool: "threads",
+      isolate: false,
+      maxWorkers: 4,
       environment: "jsdom",
       exclude: [...configDefaults.exclude, "e2e/**"],
       root: fileURLToPath(new URL("./", import.meta.url)),
