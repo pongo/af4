@@ -20,7 +20,12 @@ const currentTasks = computed(() =>
   props.state.tasks.filter((task) => {
     if (task.list !== props.viewList) return false;
     if (task.status === "postponed") return false;
-    if (props.viewMode === "completed" && task.status !== "completed") return false;
+    if (
+      props.viewMode === "completed" &&
+      !(task.status === "deleted" || task.status === "completed")
+    ) {
+      return false;
+    }
     if (props.viewMode === "zero" && task.zero !== true) return false;
     if (props.viewMode === "dot" && task.dot !== true) return false;
     if (task.title === "-" && (task.status === "deleted" || task.status === "completed")) {
